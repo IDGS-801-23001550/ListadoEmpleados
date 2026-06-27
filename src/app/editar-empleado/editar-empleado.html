@@ -1,0 +1,51 @@
+<div class="w-full border-2 border-green-600 rounded p-6 bg-green-50/30 shadow-sm relative my-4">
+  <h3 class="text-xl font-bold border-b border-green-200 pb-2 mb-4 text-green-800">Editar Datos del Empleado</h3>
+
+  <form (submit)="guardar()" class="space-y-4">
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">Num. Empleado (No editable):</label>
+      <input type="number" name="numEmpleado" [(ngModel)]="empleadoEditar.numEmpleado" disabled class="w-full border border-gray-300 p-2 rounded bg-gray-100 text-gray-500 cursor-not-allowed" />
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">Nombre:</label>
+      <input type="text" name="nombre" [(ngModel)]="empleadoEditar.nombre" class="w-full border border-gray-400 p-2 rounded focus:outline-none focus:border-green-500" />
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">Correo:</label>
+      <input type="email" name="correo" [(ngModel)]="empleadoEditar.correo" class="w-full border border-gray-400 p-2 rounded focus:outline-none focus:border-green-500" />
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">Teléfono:</label>
+      <input type="text" name="telefono" [(ngModel)]="empleadoEditar.telefono" class="w-full border border-gray-400 p-2 rounded focus:outline-none focus:border-green-500" />
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">Fecha de Nacimiento:</label>
+      <input type="date" name="fechaNacimiento" [(ngModel)]="empleadoEditar.fechaNacimiento" class="w-full border border-gray-400 p-2 rounded focus:outline-none focus:border-green-500" />
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">Sexo:</label>
+      <div class="flex gap-4 mt-1">
+        <label class="flex items-center gap-2 cursor-pointer">
+          <input type="radio" name="sexo" value="Masculino" [(ngModel)]="empleadoEditar.sexo" class="w-4 h-4 text-green-600"> Masculino
+        </label>
+        <label class="flex items-center gap-2 cursor-pointer">
+          <input type="radio" name="sexo" value="Femenino" [(ngModel)]="empleadoEditar.sexo" class="w-4 h-4 text-green-600"> Femenino
+        </label>
+      </div>
+    </div>
+
+    <div class="flex justify-end gap-3 pt-2">
+      <button type="button" (click)="cancelar()" class="border border-gray-400 bg-white hover:bg-gray-100 text-gray-700 font-semibold py-1 px-4 rounded shadow">
+        Cancelar
+      </button>
+      <button type="submit" class="border-2 border-green-700 bg-green-600 hover:bg-green-700 text-white font-semibold py-1 px-6 rounded shadow">
+        Guardar Cambios
+      </button>
+    </div>
+  </form>
+</div>

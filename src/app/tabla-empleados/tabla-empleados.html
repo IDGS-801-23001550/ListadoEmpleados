@@ -1,0 +1,42 @@
+<div class="w-full overflow-x-auto my-4 border border-gray-300 rounded shadow-sm relative pb-6">
+
+  <table class="w-full text-left border-collapse bg-white">
+    <thead>
+      <tr class="bg-gray-200 border-b border-gray-400 text-gray-700 font-semibold text-sm">
+        <th class="p-3 border-r border-gray-300">No. Empleado</th>
+        <th class="p-3 border-r border-gray-300">Nombre</th>
+        <th class="p-3 border-r border-gray-300">Correo</th>
+        <th class="p-3 border-r border-gray-300">Teléfono</th>
+        <th class="p-3 border-r border-gray-300">Fecha Nacimiento</th>
+        <th class="p-3 border-r border-gray-300">Sexo</th>
+        <th class="p-3">Acciones</th>
+      </tr>
+    </thead>
+    <tbody class="text-gray-600 text-sm">
+      @for (emp of empleados; track emp.numEmpleado) {
+        <tr class="border-b border-gray-200 hover:bg-gray-50 transition-colors">
+          <td class="p-3 border-r border-gray-200">{{ emp.numEmpleado }}</td>
+          <td class="p-3 border-r border-gray-200 font-medium text-gray-800">{{ emp.nombre }}</td>
+          <td class="p-3 border-r border-gray-200">{{ emp.correo }}</td>
+          <td class="p-3 border-r border-gray-200">{{ emp.telefono }}</td>
+          <td class="p-3 border-r border-gray-200">{{ emp.fechaNacimiento }}</td>
+          <td class="p-3 border-r border-gray-200">{{ emp.sexo }}</td>
+          <td class="p-3 flex gap-3">
+            <button (click)="editar(emp)" class="text-green-600 hover:text-green-800 hover:underline font-semibold">
+              Editar
+            </button>
+            <button (click)="eliminar(emp.numEmpleado)" class="text-blue-600 hover:text-blue-800 hover:underline font-semibold">
+              Eliminar
+            </button>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="7" class="p-8 text-center text-gray-400 italic bg-gray-50">
+            No hay empleados registrados en el sistema.
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

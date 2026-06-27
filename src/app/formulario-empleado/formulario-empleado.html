@@ -1,0 +1,48 @@
+<div class="w-full border-2 border-gray-700 rounded p-6 bg-white shadow-sm relative my-4">
+  <h3 class="absolute -top-3 left-4 bg-white px-2 text-xl font-bold text-gray-700">Registro</h3>
+
+  <form (submit)="agregar()" class="space-y-4">
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">Num. Empleado:</label>
+      <input type="number" name="numEmpleado" [(ngModel)]="nuevo.numEmpleado" class="w-full border border-gray-400 p-2 rounded focus:outline-none focus:border-blue-500" />
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">Nombre:</label>
+      <input type="text" name="nombre" [(ngModel)]="nuevo.nombre" class="w-full border border-gray-400 p-2 rounded focus:outline-none focus:border-blue-500" />
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">Correo:</label>
+      <input type="email" name="correo" [(ngModel)]="nuevo.correo" class="w-full border border-gray-400 p-2 rounded focus:outline-none focus:border-blue-500" />
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">Teléfono:</label>
+      <input type="text" name="telefono" [(ngModel)]="nuevo.telefono" class="w-full border border-gray-400 p-2 rounded focus:outline-none focus:border-blue-500" />
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">Fecha de Nacimiento:</label>
+      <input type="date" name="fechaNacimiento" [(ngModel)]="nuevo.fechaNacimiento" class="w-full border border-gray-400 p-2 rounded focus:outline-none focus:border-blue-500" />
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">Sexo:</label>
+      <div class="flex gap-4 mt-1">
+        <label class="flex items-center gap-2 cursor-pointer">
+          <input type="radio" name="sexo" value="Masculino" [(ngModel)]="nuevo.sexo" class="w-4 h-4 text-blue-600"> Masculino
+        </label>
+        <label class="flex items-center gap-2 cursor-pointer">
+          <input type="radio" name="sexo" value="Femenino" [(ngModel)]="nuevo.sexo" class="w-4 h-4 text-blue-600"> Femenino
+        </label>
+      </div>
+    </div>
+
+    <div class="flex justify-end pt-2">
+      <button type="submit" class="border-2 border-black bg-white hover:bg-gray-100 text-black font-semibold py-1 px-6 rounded shadow active:translate-y-0.5 transition-all">
+        Agregar
+      </button>
+    </div>
+  </form>
+</div>
